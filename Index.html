@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lease Compliance & Fee Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .critical-border { border-left: 4px solid #ef4444; }
+        .warning-border { border-left: 4px solid #f59e0b; }
+        .info-border { border-left: 4px solid #3b82f6; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-8 px-4 shadow-xl">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-3xl font-bold tracking-tight mb-2">Lease Terms Navigator</h1>
+            <p class="text-slate-400 font-medium">4301 Gateway Drive, Unit N | Summary of Compliance & Obligations</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        
+        <!-- Controls -->
+        <div class="mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="relative w-full md:w-96">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="searchInput" placeholder="Search terms (e.g., 'pest', 'filter', 'late')" 
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all">
+            </div>
+            
+            <div class="flex flex-wrap gap-2 justify-center" id="categoryFilters">
+                <button class="filter-btn active bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-category="all">All Items</button>
+                <button class="filter-btn bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-category="Financial">Fees & Penalties</button>
+                <button class="filter-btn bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-category="Maintenance">Maintenance</button>
+                <button class="filter-btn bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-category="Legal">Legal & Liability</button>
+                <button class="filter-btn bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-category="Eviction">Eviction Triggers</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-red-50 p-5 rounded-2xl border border-red-100">
+                <div class="text-red-600 text-sm font-bold uppercase tracking-wider mb-1">Immediate Eviction</div>
+                <div class="text-2xl font-bold text-red-900">7-Day Notice</div>
+                <p class="text-red-700 text-xs mt-2 italic">Standard for any lease violation, including filter or alarm testing failures.</p>
+            </div>
+            <div class="bg-amber-50 p-5 rounded-2xl border border-amber-100">
+                <div class="text-amber-600 text-sm font-bold uppercase tracking-wider mb-1">Standard Late Fee</div>
+                <div class="text-2xl font-bold text-amber-900">$10 + $3/Day</div>
+                <p class="text-amber-700 text-xs mt-2 italic">Plus a $25 lease violation fee on each occurrence.</p>
+            </div>
+            <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+                <div class="text-blue-600 text-sm font-bold uppercase tracking-wider mb-1">Tenant Notice</div>
+                <div class="text-2xl font-bold text-blue-900">30 Days</div>
+                <p class="text-blue-700 text-xs mt-2 italic">Required in writing even after the initial 12-month term fulfillment.</p>
+            </div>
+        </div>
+
+        <!-- Term Grid -->
+        <div id="termsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dynamic Content Here -->
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fa-solid fa-ghost text-4xl text-slate-300 mb-4"></i>
+            <p class="text-slate-500">No matching lease terms found.</p>
+        </div>
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 py-10 px-4 text-center text-slate-500 text-sm">
+        <p>© 2025 C/R Rentals - Lease Compliance Summary</p>
+        <p class="mt-2">Note: This is a synthesized guide. Always refer to your signed lease agreement for legal purposes.</p>
+    </footer>
+
+    <script>
+        const leaseTerms = [
+            { title: "Standard Late Fee", desc: "$10 fee due on the 6th, plus $3/day additional until paid in full.", cat: "Financial", priority: "warning", icon: "fa-money-bill-wave" },
+            { title: "Lease Violation Surcharge", desc: "Automatic $25 fee applied to every late payment or general rule violation.", cat: "Financial", priority: "warning", icon: "fa-circle-exclamation" },
+            { title: "In-Person Payment Fee", desc: "$20 surcharge for any payment made in person instead of by mail.", cat: "Financial", priority: "info", icon: "fa-hand-holding-dollar" },
+            { title: "Inspection Visit Fee", desc: "$40 fee each time the landlord visits the property for inspection or collection.", cat: "Financial", priority: "warning", icon: "fa-eye" },
+            { title: "Service Call Minimum", desc: "$25 minimum fee for any maintenance request including HVAC and plumbing.", cat: "Financial", priority: "info", icon: "fa-wrench" },
+            { title: "Animal Violation", desc: "$600 immediate fee for any animal found on premises (even visitors).", cat: "Financial", priority: "critical", icon: "fa-paw" },
+            { title: "Utility Shut-off Penalty", desc: "$100 fee if utilities are disconnected without 2-day notice to landlord.", cat: "Financial", priority: "warning", icon: "fa-bolt" },
+            { title: "Quarterly Filter Change", desc: "Tenant must change furnace filter every 3 months. Failure is grounds for 7-day eviction.", cat: "Eviction", priority: "critical", icon: "fa-wind" },
+            { title: "Monthly Alarm Testing", desc: "Tenant must test smoke alarms on the 1st of every month. Failure = 7-day eviction.", cat: "Eviction", priority: "critical", icon: "fa-bell" },
+            { title: "Abandoned Property Rule", desc: "5 consecutive days absent while in default = abandonment. Landlord may dispose of property.", cat: "Legal", priority: "critical", icon: "fa-truck-ramp-box" },
+            { title: "Liability Waiver", desc: "Landlord not liable for injury or property damage on premises, 'no matter how caused'.", cat: "Legal", priority: "critical", icon: "fa-shield-halved" },
+            { title: "Frozen Pipe Damage", desc: "Tenant is strictly liable for water extraction and repairs from frozen outside faucets.", cat: "Maintenance", priority: "warning", icon: "fa-snowflake" },
+            { title: "AC Unit Care", desc: "Tenant must hose out debris from AC unit and keep grass trimmed away from it.", cat: "Maintenance", priority: "info", icon: "fa-fan" },
+            { title: "Pest Control", desc: "Tenant is fully responsible for all pest control costs after the first 30 days of residency.", cat: "Maintenance", priority: "info", icon: "fa-bug" },
+            { title: "Lawn Maintenance", desc: "$75 minimum mowing fee if grass exceeds 8 inches. 24-hour notice provided.", cat: "Financial", priority: "warning", icon: "fa-leaf" },
+            { title: "Collection Fee", desc: "If sent to collections, tenant agrees to pay a 50% credit bureau collection fee.", cat: "Financial", priority: "critical", icon: "fa-file-invoice-dollar" },
+            { title: "Law Enforcement Access", desc: "Landlord may release lease to or allow law enforcement entry into the property.", cat: "Legal", priority: "info", icon: "fa-building-shield" },
+            { title: "Court Eviction Costs", desc: "$150 flat fee + attorney fees + all legal costs added upon court filing.", cat: "Financial", priority: "critical", icon: "fa-gavel" },
+            { title: "Rule Modifications", desc: "Landlord can modify any lease term, including rent, with 30-day written notice.", cat: "Legal", priority: "warning", icon: "fa-pen-to-square" }
+        ];
+
+        const termsGrid = document.getElementById('termsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        function renderTerms() {
+            const filtered = leaseTerms.filter(term => {
+                const matchesSearch = term.title.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                    term.desc.toLowerCase().includes(currentSearch.toLowerCase());
+                const matchesCat = currentCategory === 'all' || term.cat === currentCategory;
+                return matchesSearch && matchesCat;
+            });
+
+            termsGrid.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                filtered.forEach(term => {
+                    const borderClass = term.priority === 'critical' ? 'critical-border' : 
+                                      term.priority === 'warning' ? 'warning-border' : 'info-border';
+                    
+                    const card = document.createElement('div');
+                    card.className = `glass-card p-6 rounded-2xl shadow-sm border border-slate-100 ${borderClass} transition-all hover:shadow-md hover:-translate-y-1`;
+                    card.innerHTML = `
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 rounded-xl bg-slate-50 text-slate-600">
+                                <i class="fa-solid ${term.icon} text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="font-bold text-slate-900">${term.title}</h3>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-500">${term.cat}</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">${term.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    termsGrid.appendChild(card);
+                });
+            }
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderTerms();
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-slate-900', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-800', 'border-slate-200');
+                });
+                btn.classList.add('active', 'bg-slate-900', 'text-white');
+                btn.classList.remove('bg-white', 'text-slate-800', 'border-slate-200');
+                
+                currentCategory = btn.getAttribute('data-category');
+                renderTerms();
+            });
+        });
+
+        // Initial Render
+        renderTerms();
+    </script>
+</body>
+</html>
+
